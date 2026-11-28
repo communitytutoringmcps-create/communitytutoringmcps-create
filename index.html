@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Tutoring | Z Feng & Abhinav Chengalvala</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal-bg: #2f9eb3;
+      --teal-dark: #1d6d7d;
+      --navy: #0e1e40;
+      --cream: #fcf8ee;
+      --gold: #f5b942;
+      --gold-light: #ffdf8e;
+      --coral: #e86b58;
+      --text-dark: #1f2937;
+      --text-muted: #4b5563;
+      --brown-badge: #5c3a18;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Promo Top Banner */
+    .promo-bar {
+      background-color: var(--navy);
+      color: var(--gold-light);
+      text-align: center;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    /* Navigation */
+    nav {
+      background-color: rgba(252, 248, 238, 0.95);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(14, 30, 64, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      color: var(--teal-bg);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--teal-bg);
+    }
+
+    .btn-nav {
+      background-color: var(--teal-bg);
+      color: #fff !important;
+      padding: 9px 18px;
+      border-radius: 999px;
+      transition: transform 0.2s, background-color 0.2s !important;
+    }
+
+    .btn-nav:hover {
+      background-color: var(--teal-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--teal-bg) 0%, #248294 100%);
+      color: white;
+      padding: 72px 24px 88px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .hero-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background-color: var(--navy);
+      border: 3px solid var(--gold);
+      border-radius: 24px;
+      padding: 40px 32px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+
+    .hero .tutors {
+      font-size: 1.2rem;
+      color: #ffffff;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #e2e8f0;
+      max-width: 580px;
+      margin: 0 auto 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 16px rgba(245, 185, 66, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(245, 185, 66, 0.5);
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      font-weight: 600;
+      padding: 12px 26px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: background-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Section Shared */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 72px 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background-color: var(--brown-badge);
+      color: #fff;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-size: 2.2rem;
+      color: var(--navy);
+    }
+
+    /* Subjects Grid */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .subject-card {
+      background: white;
+      border-radius: 20px;
+      padding: 28px 24px;
+      border: 2px solid rgba(14, 30, 64, 0.08);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--teal-bg);
+    }
+
+    .subject-icon {
+      font-size: 2.4rem;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .subject-card h3 {
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .subject-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Rates & Details Split */
+    .details-wrapper {
+      background-color: white;
+      border-radius: 28px;
+      padding: 44px;
+      border: 2px solid rgba(14, 30, 64, 0.08);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.05);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .price-box {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3263 100%);
+      color: white;
+      padding: 36px;
+      border-radius: 22px;
+      text-align: center;
+      border: 3px solid var(--gold);
+    }
+
+    .price-box .rate {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.8rem;
+      color: var(--gold-light);
+      margin: 10px 0;
+    }
+
+    .price-box .sub-rate {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+
+    .promo-pill {
+      background-color: var(--coral);
+      color: white;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 10px;
+      display: inline-block;
+      font-size: 0.95rem;
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 1.05rem;
+    }
+
+    .check-icon {
+      background-color: rgba(47, 158, 179, 0.15);
+      color: var(--teal-dark);
+      font-weight: 700;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* About & Contact Section */
+    .contact-card {
+      background-color: var(--gold-light);
+      border-radius: 28px;
+      padding: 48px 36px;
+      text-align: center;
+      border: 3px solid var(--gold);
+    }
+
+    .contact-card h2 {
+      font-size: 2.2rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .school-badge {
+      display: inline-block;
+      background-color: var(--navy);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+
+    .contact-methods {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .contact-item {
+      background: white;
+      padding: 18px 28px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+      transition: transform 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-item:hover {
+      transform: translateY(-3px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(14, 30, 64, 0.08);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links a:not(.btn-nav) {
+        display: none;
+      }
+      .details-wrapper {
+        grid-template-columns: 1fr;
+        padding: 28px 20px;
+      }
+      .hero-card {
+        padding: 32px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="promo-bar">
+    🎉 FIRST SESSION 50% OFF! • FLEXIBLE SCHEDULING FOR K–8 STUDENTS
+  </div>
+
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="logo">Community <span>Tutoring</span></a>
+      <div class="nav-links">
+        <a href="#subjects">Subjects</a>
+        <a href="#rates">Rates & Details</a>
+        <a href="#contact" class="btn-nav">Book a Session</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-badge">1-on-1 Academic & Homework Support</div>
+    <div class="hero-card">
+      <h1>Community Tutoring</h1>
+      <div class="tutors">Led by Z Feng and Abhinav Chengalvala • Wootton HS</div>
+      <p>Patient, personalized 1-on-1 academic support for Kindergarten through 8th Grade students. Available online, at the local library, or in-home.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">Claim 50% Off First Session</a>
+        <a href="#subjects" class="btn-secondary">Explore Subjects</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="subjects">
+    <div class="section-header">
+      <span class="section-tag">What We Teach</span>
+      <h2>Subjects Offered (K–8th Grade)</h2>
+    </div>
+    <div class="subjects-grid">
+      <div class="subject-card">
+        <span class="subject-icon">🧮</span>
+        <h3>Mathematics</h3>
+        <p>From foundational Elementary Math and middle school concepts all the way up to Pre-Calculus.</p>
+      </div>
+      <div class="subject-card">
+        <span class="subject-icon">📚</span>
+        <h3>English</h3>
+        <p>Reading comprehension, grammar, creative writing, and structured essay help.</p>
+      </div>
+      <div class="subject-card">
+        <span class="subject-icon">🔬</span>
+        <h3>Science & Biology</h3>
+        <p>Hands-on homework support, test prep, and clear explanations for general science and biology.</p>
+      </div>
+      <div class="subject-card">
+        <span class="subject-icon">🌎</span>
+        <h3>History & Social Studies</h3>
+        <p>Study strategies, project guidance, and concept review across world and U.S. history topics.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rates">
+    <div class="section-header">
+      <span class="section-tag">Pricing & Format</span>
+      <h2>Rates & Session Details</h2>
+    </div>
+    <div class="details-wrapper">
+      <div class="price-box">
+        <div>Hourly Tutoring Rate</div>
+        <div class="rate">$20 – $50 / hr</div>
+        <div class="sub-rate">Based on subject & grade-level difficulty</div>
+        <div class="promo-pill">First Session 50% Off!</div>
+      </div>
+      <ul class="checklist">
+        <li>
+          <span class="check-icon">✓</span>
+          <div><strong>Patient 1-on-1 Support:</strong> Tailored pacing specifically designed for K–8 learners to build real confidence.</div>
+        </li>
+        <li>
+          <span class="check-icon">✓</span>
+          <div><strong>Flexible Locations:</strong> Meet at your local library, in-home, or online via video call.</div>
+        </li>
+        <li>
+          <span class="check-icon">✓</span>
+          <div><strong>Prepared Sessions:</strong> Send over homework or study topics a few days in advance so we can prepare custom practice materials.</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-card">
+      <span class="school-badge">High School Tutors @ Wootton HS</span>
+      <h2>Ready to Get Started?</h2>
+      <p>Reach out by email or text with your student's grade, subject, and preferred schedule.</p>
+      <div class="contact-methods">
+        <a href="mailto:cuberz2011@gmail.com?subject=Tutoring%20Inquiry" class="contact-item">
+          ✉️ cuberz2011@gmail.com
+        </a>
+        <a href="tel:2408852870" class="contact-item">
+          📞 240-885-2870
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Community Tutoring — Z Feng & Abhinav Chengalvala. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
